@@ -1,0 +1,17 @@
+syntax="proto3";
+option go_package = "github.com/sbaglivi/go-agent/proto";
+
+package main;
+
+message Question {
+  string content = 1;
+}
+
+message AnswerPart {
+  string content = 1;
+}
+
+service LLM {
+  rpc GetAnswer(Question) returns (stream AnswerPart) {}
+}
+
